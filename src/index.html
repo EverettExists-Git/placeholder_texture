@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>placeholder_texture</title>
+<link rel="icon" type="image/png" sizes="64x64" href="{{favicon}}">
+<style>{{styles}}</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="menu"><div class="box">
+<h1>placeholder_texture</h1>
+<div id="sName">
+<input id="mname" placeholder="your name" maxlength="12">
+<button id="mnext">continue</button>
+</div>
+<div id="sBrowse" style="display:none">
+<button id="mrename" type="button"></button>
+<input id="mlname" placeholder="lobby name" maxlength="16">
+<button id="mcreate">create lobby</button>
+<div class="or">- lobbies -</div>
+<div id="mlist"></div>
+</div>
+<div id="sLobby" style="display:none">
+<div id="mtitle"></div>
+<div id="mcount"></div><div id="mplist"></div>
+<div id="mset"><h2>lobby settings</h2>
+<div id="mnetrow">who can join
+<div id="mnet"><div class="fz"><button type="button" id="mnetsw" role="switch" aria-checked="false" aria-label="lan lobby"><b></b></button><i id="mnetlt"></i></div><span id="mnetl">global</span></div>
+<small id="mnetnote">anyone online can join</small>
+<button type="button" id="mnetget" style="display:none">download lan_server.py</button>
+<button type="button" id="mnetcopy" style="display:none">copy join link</button>
+</div>
+<div id="mmaprow">map<div id="mmap"><button type="button" class="on" disabled>sewers</button></div><small id="mmapnote">dark brick tunnels, pipes and murky water</small><small id="mmapsoon">more maps coming soon...</small></div>
+<div id="mdiffrow">difficulty<div id="mdiff"><button type="button" data-d="easy">easy</button><button type="button" data-d="normal">normal</button><button type="button" data-d="hard">hard</button></div>
+<small id="mdiffnote"></small></div>
+<label id="mfreel"><input type="checkbox" id="mfree"><span>free roam mode</span></label>
+<small id="mfreenote">no monster at all</small>
+</div>
+<button id="mstart">start game</button>
+<div id="mwait">waiting for the host...</div>
+<button id="mleave" type="button">back</button>
+</div>
+<div id="mmsg"></div>
+</div>
+<div class="box" id="mshopbox" style="display:none"><div id="mwallet" title="scraps"><i class="sico"></i><b>0</b></div><button id="mshop">shop</button><button id="minv">inventory</button><button id="msettings">settings</button></div>
+</div>
+<div id="shop"><div id="shpPanel"><h2>shop</h2><div id="shpWallet" title="scraps"><i class="sico"></i><b>0</b></div><div class="tabs" id="shpTabs"><button type="button" data-t="items" class="on">items</button><button type="button" data-t="chars">characters</button></div><div id="shpItems"><div id="shpEmpty">nothing for sale yet</div></div><button id="shpBack">back</button></div></div>
+<div id="pause"><div id="pausePanel"><h2>paused</h2><small>esc to resume</small><small>the game keeps running</small><button id="pauseBack" type="button">back to menu</button></div></div>
+<div id="set"><div id="setPanel"><h2>settings</h2><label class="setRow" for="setName">your name</label><input id="setName" maxlength="12" autocomplete="off" spellcheck="false"><label class="setRow" for="setDither">dithering <b id="setDitherVal">40%</b></label><input id="setDither" class="setRange" type="range" min="0" max="100" step="5" value="40"><small class="setHint">0% is smooth bands, 100% is the full checker pattern</small><label class="setRow" for="setPixel">pixelation <b id="setPixelVal">50%</b></label><input id="setPixel" class="setRange" type="range" min="0" max="100" step="5" value="50"><small class="setHint">higher means bigger, chunkier pixels</small><label class="setRow" for="setBlur">motion blur <b id="setBlurVal">50%</b></label><input id="setBlur" class="setRange" type="range" min="0" max="100" step="5" value="50"><small class="setHint">smears the picture when you turn fast, like a camera. 0% is off</small><label class="setRow" for="setBloom">bloom <b id="setBloomVal">50%</b></label><input id="setBloom" class="setRange" type="range" min="0" max="100" step="5" value="50"><small class="setHint">bright lights bleed a glow into the pixels around them. 0% is off</small><label class="setRow" for="setFlare">lens flare <b id="setFlareVal">50%</b></label><input id="setFlare" class="setRange" type="range" min="0" max="100" step="5" value="50"><small class="setHint">ghosts, a ring and a streak across the lens from the ceiling lamps you can see. 0% is off</small><label class="setRow" for="setExpo">auto exposure <b id="setExpoVal">5%</b></label><input id="setExpo" class="setRange" type="range" min="0" max="100" step="5" value="5"><small class="setHint">the picture brightens in the dark and blows out for a moment when you step into the light. 0% is off</small><label class="setRow" for="setFocus">autofocus <b id="setFocusVal">50%</b></label><input id="setFocus" class="setRange" type="range" min="0" max="100" step="5" value="50"><small class="setHint">the middle stays sharp, near and far things go soft, and the focus hunts when something changes. 0% is off</small><button id="setReset" type="button">reset all the picture settings</button><h3 class="setSub">voice</h3><small class="setHint">your real voice goes to your teammates. these effects change how they hear it (press hear myself to try them live)</small><label class="setRow" for="vsPitch">pitch <b id="vsPitchVal"></b></label><input id="vsPitch" class="setRange" type="range" min="-12" max="12" step="1" value="0"><label class="setRow" for="vsSize">voice size <b id="vsSizeVal"></b></label><input id="vsSize" class="setRange" type="range" min="-100" max="100" step="5" value="0"><small class="setHint">small is squeaky, big is deep and boomy</small><label class="setRow" for="vsBright">tone <b id="vsBrightVal"></b></label><input id="vsBright" class="setRange" type="range" min="0" max="100" step="5" value="50"><label class="setRow" for="vsVib">wobble <b id="vsVibVal"></b></label><input id="vsVib" class="setRange" type="range" min="0" max="100" step="5" value="0"><label class="setRow" for="vsBreath">whisper layer <b id="vsBreathVal"></b></label><input id="vsBreath" class="setRange" type="range" min="0" max="100" step="5" value="0"><label class="setRow" for="vsRobot">robot <b id="vsRobotVal"></b></label><input id="vsRobot" class="setRange" type="range" min="0" max="100" step="5" value="0"><label class="setRow" for="vsRadio">radio <b id="vsRadioVal"></b></label><input id="vsRadio" class="setRange" type="range" min="0" max="100" step="5" value="0"><label class="setRow" for="vsVol">loudness <b id="vsVolVal"></b></label><input id="vsVol" class="setRange" type="range" min="10" max="150" step="5" value="100"><button id="vsMode" class="vsBtn" type="button"></button><button id="vsAec" class="vsBtn" type="button"></button><button id="vsSample" class="vsBtn" type="button">play sample</button><button id="vsMic" class="vsBtn" type="button">hear myself</button><small class="setHint" id="vsHint"></small><button id="vsReset" class="vsBtn" type="button">reset voice</button><button id="setBack">back</button></div></div>
+<div id="inv"><div id="invPanel"><h2>inventory</h2><div class="tabs" id="invTabs"><button type="button" data-t="items" class="on">items</button><button type="button" data-t="chars">characters</button></div><div id="invGrid"></div><div id="invSel"></div><button id="invTest" type="button">open test world</button><button id="invBack">back</button></div></div>
+<div id="fpanel"><h2>fuse panel</h2><div id="fcode"></div><div id="fgrid"></div><small id="fnote">flip the code switches on</small><small>click the switches - e or q leave</small></div>
+<div id="seefx"></div>
+<div id="smokefx"></div>
+<div id="flashfx"></div>
+<div id="itemhud"></div>
+<div id="heart"><canvas id="ecg" width="88" height="22"></canvas><b id="hrn">72</b><span>bpm</span></div>
+<div id="stam"><i></i></div>
+<div id="vchat"><span id="vtxt"></span><i id="vlev"></i><span id="vwho" style="display:none"></span></div>
+<div id="tm"></div>
+<div id="pingfx"></div>
+<div id="won"><div><span id="wontxt">YOU SURVIVED</span><button id="wback" class="bk">back to menu</button></div></div>
+<div id="caught"><div>IT FOUND YOU<button id="cback" class="bk">back to menu</button></div></div>
+<div id="results"><div id="rpanel"><h2>results</h2><div id="rrows"></div><div id="rplayers"></div><div id="rrank"><canvas id="rletter" width="112" height="72"></canvas></div><small id="rnote"></small><button id="rback" class="bk">back to menu</button></div><div id="rmapbox"><canvas id="rmap"></canvas></div></div>
+<div id="spec"></div>
+<button id="sback" class="bk">back to menu</button>
+<div id="act"></div>
+<div id="hint">Find the 6 fuse boxes and fix them with E (flip the 5 switches shown in the code, click them) to unlock the exit door. Click and move the mouse to look. WASD or arrow keys to move. F toggles the flashlight. Hold SHIFT to sprint, press C to crouch and again to stand up. Rip vent covers off the lower walls with E (from either side), and crouch to crawl through the vents. Sprinting for a long time, ripping vents and fixing fuses are loud and draw the creature to that area. Fixing a fuse box earns scraps: under 5 seconds = 10, under 10 seconds = 5, slower = 2. Open lockers with E to find items: you can only carry one, and V uses it. Voice chat: just talk, and your teammates hear your voice, with your voice effects, coming from where you are. M mutes your mic.</div>
+<div id="twhint">test world: click to look around. wasd to move, shift to sprint, c to crouch, esc to pause</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>{{game}}</script>
+</body>
+</html>
